@@ -1,0 +1,14 @@
+services:
+  ledger:
+    build: .
+    ports:
+      - "3400:3400"
+    environment:
+      NODE_ENV: production
+      PORT: "3400"
+      DATABASE_PATH: /app/data/ledger.db
+      DEMO_DB_DIR: /app/data/demo
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
